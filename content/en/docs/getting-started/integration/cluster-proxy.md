@@ -169,7 +169,7 @@ CLUSTER NAME    INSTALLED    AVAILABLE    PROBED HEALTH    LATENCY
 
 ### Example code
 
-An [example client](https://github.com/open-cluster-management-io/cluster-proxy/blob/main/examples/test-client/main.go)
+An [example client](https://github.com/open-cluster-management-io/cluster-proxy/blob/main/examples/test-client.md)
 in the cluster proxy repo shows us how to dynamically talk to the kube-apiserver
 of a managed cluster from the hub cluster by simply prescribing the name of
 the target cluster. Here's also a TL;DR code snippet:
