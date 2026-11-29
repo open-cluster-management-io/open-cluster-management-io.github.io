@@ -208,7 +208,7 @@ The following example shows how to tolerate clusters with taints.
     be transferred to another available managed cluster after 5 minutes.
 
     ```yaml
-    apiVersion: cluster.open-cluster-management.io/v1alpha1
+    apiVersion: cluster.open-cluster-management.io/v1beta1
     kind: Placement
     metadata:
       name: placement1
