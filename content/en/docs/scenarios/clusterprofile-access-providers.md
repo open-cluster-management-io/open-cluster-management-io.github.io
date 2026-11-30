@@ -71,11 +71,16 @@ kubectl -n my-app get clusterprofiles
 
 The cluster-proxy addon provides connectivity from the hub to managed cluster API servers and provisions access providers for ClusterProfile objects.
 
-Add the OCM Helm repository, or refresh it if you added it earlier. Older chart versions use different feature gate names, so a stale local index can install a chart that ignores `featureGates.clusterProfile`:
+If you haven't added the OCM Helm repository yet, add it:
 
 ```shell
 helm repo add ocm https://open-cluster-management.io/helm-charts
-helm repo update
+```
+
+Then refresh your local index, even if you added the repository earlier. Older chart versions use different feature gate names, so a stale index can install a chart that ignores `featureGates.clusterProfile`:
+
+```shell
+helm repo update ocm
 ```
 
 **Important**: You must enable the following flags for ClusterProfile support:
