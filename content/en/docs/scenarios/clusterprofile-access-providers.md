@@ -106,10 +106,15 @@ The managed-serviceaccount addon enables hub applications to authenticate to man
 
 ```shell
 helm install managed-serviceaccount ocm/managed-serviceaccount \
-  -n open-cluster-management-addon \
+  -n open-cluster-management-managed-serviceaccount \
   --create-namespace \
   --set featureGates.clusterProfile=true
 ```
+
+**Note:** managed-serviceaccount is installed in its own namespace because both the
+cluster-proxy and managed-serviceaccount charts create a `ManagedClusterSetBinding` named
+`global` in their release namespace. If both are installed into the same namespace, the second
+`helm install` fails with an ownership conflict.
 
 ### Step 5: Create ManagedServiceAccount Resources
 

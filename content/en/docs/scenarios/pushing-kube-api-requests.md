@@ -54,7 +54,7 @@ By the following helm commands to install the addons:
 
 ```shell
 $ helm -n open-cluster-management-addon install cluster-proxy ocm/cluster-proxy
-$ helm -n open-cluster-management-addon install managed-serviceaccount ocm/managed-serviceaccount
+$ helm -n open-cluster-management-managed-serviceaccount install managed-serviceaccount ocm/managed-serviceaccount --create-namespace
 $ helm -n open-cluster-management-addon install cluster-gateway ocm/cluster-gateway-addon-manager  \
     # Delegating for secret discovery to "managed-serviceaccount" addon.                           \
     # Skip the option for manual secret management.                                                \
@@ -63,6 +63,11 @@ $ helm -n open-cluster-management-addon install cluster-gateway ocm/cluster-gate
     # Skip the option if the hub cluster and the managed clusters are already mutually accessible. \
     --set konnectivityEgress=true
 ```
+
+**Note:** managed-serviceaccount is installed in its own namespace because both the
+cluster-proxy and managed-serviceaccount charts create a `ManagedClusterSetBinding` named
+`global` in their release namespace. If both are installed into the same namespace, the second
+`helm install` fails with an ownership conflict.
 
 ### Confirm addon installation
 
