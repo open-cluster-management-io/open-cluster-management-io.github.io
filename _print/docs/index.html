@@ -3309,7 +3309,7 @@ to check the status of the cluster-proxy addon:</p><div class=highlight><pre tab
 </span></span><span style=display:flex><span>CLUSTER NAME    INSTALLED    AVAILABLE    PROBED HEALTH    LATENCY
 </span></span><span style=display:flex><span>&lt;cluster#1&gt;     True         True         True             67.595144ms
 </span></span><span style=display:flex><span>&lt;cluster#2&gt;     True         True         True             85.418368ms
-</span></span></code></pre></div><h3 id=example-code>Example code</h3><p>An <a href=https://github.com/open-cluster-management-io/cluster-proxy/blob/main/examples/test-client/main.go>example client</a>
+</span></span></code></pre></div><h3 id=example-code>Example code</h3><p>An <a href=https://github.com/open-cluster-management-io/cluster-proxy/blob/main/examples/test-client.md>example client</a>
 in the cluster proxy repo shows us how to dynamically talk to the kube-apiserver
 of a managed cluster from the hub cluster by simply prescribing the name of
 the target cluster. Here&rsquo;s also a TL;DR code snippet:</p><div class=highlight><pre tabindex=0 style=background-color:#f8f8f8;-moz-tab-size:4;-o-tab-size:4;tab-size:4><code class=language-go data-lang=go><span style=display:flex><span><span style=color:#8f5902;font-style:italic>// 1. instantiate a dialing tunnel instance.</span><span style=color:#f8f8f8;text-decoration:underline>
