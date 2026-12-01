@@ -71,10 +71,22 @@ kubectl -n my-app get clusterprofiles
 
 The cluster-proxy addon provides connectivity from the hub to managed cluster API servers and provisions access providers for ClusterProfile objects.
 
+If you haven't added the OCM Helm repository yet, add it:
+
+```shell
+helm repo add ocm https://open-cluster-management.io/helm-charts
+```
+
+Then refresh your local index, even if you added the repository earlier. Older chart versions use different feature gate names, so a stale index can install a chart that ignores `featureGates.clusterProfile`:
+
+```shell
+helm repo update ocm
+```
+
 **Important**: You must enable the following flags for ClusterProfile support:
 - `userServer.enabled=true` - Enable the user server for cluster proxy
 - `enableServiceProxy=true` - Enable service proxy functionality
-- `featureGates.clusterProfileAccessProvider=true` - **Required** to provision access providers for ClusterProfile
+- `featureGates.clusterProfile=true` - **Required** to provision access providers for ClusterProfile
 
 ```shell
 helm install cluster-proxy ocm/cluster-proxy \
@@ -82,7 +94,7 @@ helm install cluster-proxy ocm/cluster-proxy \
   --create-namespace \
   --set userServer.enabled=true \
   --set enableServiceProxy=true \
-  --set featureGates.clusterProfileAccessProvider=true
+  --set featureGates.clusterProfile=true
 ```
 
 ### Step 4: Install managed-serviceaccount Addon
@@ -90,13 +102,13 @@ helm install cluster-proxy ocm/cluster-proxy \
 The managed-serviceaccount addon enables hub applications to authenticate to managed clusters using dynamically provisioned service account tokens.
 
 **Important**: You must enable the feature gate for ClusterProfile credential syncing:
-- `featureGates.clusterProfileCredSyncer=true` - **Required** to sync ManagedServiceAccount credentials to ClusterProfile objects
+- `featureGates.clusterProfile=true` - **Required** to sync ManagedServiceAccount credentials to ClusterProfile objects
 
 ```shell
 helm install managed-serviceaccount ocm/managed-serviceaccount \
   -n open-cluster-management-addon \
   --create-namespace \
-  --set featureGates.clusterProfileCredSyncer=true
+  --set featureGates.clusterProfile=true
 ```
 
 ### Step 5: Create ManagedServiceAccount Resources
