@@ -65,6 +65,61 @@ workloads efficiently in a multi-cluster setup.
 - [MultiKueue Addon Documentation](
   https://github.com/open-cluster-management-io/addon-contrib/blob/main/kueue-addon/README.md)
 
+## LeaderWorkerSet and JobSet Addons
+
+Distributed AI workloads are usually not a single pod. Multi-host inference runs a leader and its workers as one
+unit, and distributed training runs a group of Jobs that start and finish together. Two Kubernetes SIG projects
+provide the APIs for these shapes:
+
+- [LeaderWorkerSet (LWS)](https://lws.sigs.k8s.io/) deploys a group of pods as a unit of replication. Serving stacks
+  such as vLLM, SGLang and TensorRT-LLM use it for multi-host inference. LWS also ships
+  [DisaggregatedSet](https://lws.sigs.k8s.io/docs/concepts/disaggregatedset/), which runs the stages of
+  disaggregated LLM serving, such as prefill and decode, as roles of one object.
+- [JobSet](https://jobset.sigs.k8s.io/) runs a distributed batch workload, such as ML training or HPC, as a group of
+  Jobs.
+
+Serving stacks, training frameworks and schedulers, including MultiKueue, expect the LWS or JobSet controller and
+CRDs on each worker cluster. Without an addon, a platform team has to install them on every cluster, track the
+version on each one, and repeat the work for every cluster that joins the fleet. The `lws-addon` and
+`jobset-addon` install and configure these controllers from the hub instead.
+
+**Key Features:**
+- Automatic installation on every cluster that matches a `Placement`, including clusters that join later
+- Uses the upstream Helm chart, so the version, RBAC and webhooks match a normal `helm install`
+- Chart version and Helm values set on the hub; configuration changes rerun `helm upgrade` on each cluster
+- Per-cluster overrides through `AddOnDeploymentConfig`, so cluster groups can run different versions, feature
+  gates or registries
+- Native gang scheduling (Workload-Aware Scheduling) can be turned on for clusters that support it
+- On OpenShift, a `deploy-ocp/` variant installs the Red Hat operator through OLM instead of Helm
+- `helm uninstall` runs automatically when the addon is removed from a cluster; CRDs are kept so existing workloads
+  are not deleted
+- Support for air-gapped environments through mirrored charts and images
+
+**Quick Start:**
+
+Install the addon on the hub and label the clusters that should run it:
+
+```bash
+# LeaderWorkerSet
+kubectl apply -k https://github.com/open-cluster-management-io/addon-contrib/lws-addon/deploy
+kubectl label managedcluster <cluster-name> addon.open-cluster-management.io/lws=enabled
+
+# JobSet
+kubectl apply -k https://github.com/open-cluster-management-io/addon-contrib/jobset-addon/deploy
+kubectl label managedcluster <cluster-name> addon.open-cluster-management.io/jobset=enabled
+```
+
+The managed clusters must be in a `ManagedClusterSet` bound to the `open-cluster-management` namespace, for example
+with `clusteradm clusterset bind default --namespace open-cluster-management`.
+
+**Learn More:**
+- [LWS Addon Documentation](
+  https://github.com/open-cluster-management-io/addon-contrib/blob/main/lws-addon/README.md)
+- [LeaderWorkerSet Documentation](https://lws.sigs.k8s.io/)
+- [JobSet Addon Documentation](
+  https://github.com/open-cluster-management-io/addon-contrib/blob/main/jobset-addon/README.md)
+- [JobSet Documentation](https://jobset.sigs.k8s.io/)
+
 ## Fluid Integration
 
 The Fluid integration provides fast model loading capabilities for AI model serving by leveraging data caching and
@@ -147,6 +202,8 @@ To begin using these AI workload capabilities:
 These AI integrations enable various multi-cluster AI scenarios:
 
 - **Distributed Training**: Train large models across multiple clusters with data locality
+- **Multi-Host Inference**: Serve large models with LeaderWorkerSet or DisaggregatedSet on every GPU cluster in the
+  fleet
 - **Batch Inference**: Run inference jobs at scale across your fleet
 - **Model Serving**: Deploy and serve models with optimized data loading
 - **Resource Optimization**: Dynamically place workloads based on GPU availability and cluster metrics
