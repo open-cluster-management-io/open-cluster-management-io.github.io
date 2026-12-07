@@ -193,7 +193,12 @@ don&amp;rsquo;t support it, you can:
 &lt;li&gt;Ensure &lt;a href="https://kubernetes.io/docs/tasks/tools/install-kubectl"&gt;kubectl&lt;/a&gt; and &lt;a href="https://kubectl.docs.kubernetes.io/installation/kustomize/"&gt;kustomize&lt;/a&gt; are installed.&lt;/li&gt;
 &lt;/ul&gt;
 &lt;h3 id="network-requirements"&gt;Network requirements&lt;/h3&gt;
-&lt;p&gt;Configure your network settings for the hub cluster to allow the following connections.&lt;/p&gt;</description></item><item><title>ManagedCluster</title><link>https://open-cluster-management.io/docs/concepts/cluster-inventory/managedcluster/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://open-cluster-management.io/docs/concepts/cluster-inventory/managedcluster/</guid><description>&lt;h2 id="what-is-managedcluster"&gt;What is ManagedCluster?&lt;/h2&gt;
+&lt;p&gt;Configure your network settings for the hub cluster to allow the following connections.&lt;/p&gt;</description></item><item><title>Workload-aware topology scheduling</title><link>https://open-cluster-management.io/docs/scenarios/workload-aware-topology-scheduling/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://open-cluster-management.io/docs/scenarios/workload-aware-topology-scheduling/</guid><description>&lt;p&gt;Distributed training and multi-node inference jobs often need every pod placed at the same time,
+all or nothing, inside one topology domain such as a rack, a network block or a zone. Kubernetes
+&lt;a href="https://kubernetes.io/docs/concepts/workloads/workload-api/"&gt;Workload Aware Scheduling&lt;/a&gt; (WAS)
+does this inside a cluster. In a fleet there is one more question to answer first: which cluster
+can run the job at all? OCM &lt;a href="https://open-cluster-management.io/docs/concepts/content-placement/placement/"&gt;Placement&lt;/a&gt;
+answers it on the hub, and WAS places the pods on the chosen cluster.&lt;/p&gt;</description></item><item><title>ManagedCluster</title><link>https://open-cluster-management.io/docs/concepts/cluster-inventory/managedcluster/</link><pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate><guid>https://open-cluster-management.io/docs/concepts/cluster-inventory/managedcluster/</guid><description>&lt;h2 id="what-is-managedcluster"&gt;What is ManagedCluster?&lt;/h2&gt;
 &lt;p&gt;&lt;code&gt;ManagedCluster&lt;/code&gt; is a cluster scoped API in the hub cluster representing the
 registered or pending-for-acceptance Kubernetes clusters in OCM. The
 &lt;a href="https://open-cluster-management.io/docs/getting-started/installation/register-a-cluster/"&gt;klusterlet agent&lt;/a&gt;
