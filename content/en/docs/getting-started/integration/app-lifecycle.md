@@ -21,7 +21,7 @@ where resources are deployed from a centralized Argo CD instance to remote or ma
 With the OCM Argo CD add-ons, users can leverage a pull based resource delivery model,
 where managed clusters pull and apply application configurations. OCM provides two pull model options:
 
-| Feature | Basic Pull Model (`argocd`) | Advanced Pull Model (`argocd-agent`) |
+| Feature | ManifestWork Pull Model (`argocd`) | Argo CD Agent Pull Model (`argocd-agent`) |
 |---------|----------------------------|--------------------------------------|
 | **How it works** | Wraps Applications in ManifestWork, distributed via OCM agent | Direct gRPC communication between hub principal and managed agents |
 | **Argo CD on hub** | Full Argo CD instance required | Argo CD + Agent Principal |
@@ -44,9 +44,11 @@ You must meet the following prerequisites to install the application lifecycle m
 
 - Ensure `clusteradm` CLI tool is installed. Download and extract the [clusteradm binary](https://github.com/open-cluster-management-io/clusteradm/releases/latest). For more details see the [clusteradm GitHub page](https://github.com/open-cluster-management-io/clusteradm/blob/main/README.md#quick-start).
 
-## Basic Pull Model Installation
+<a id="basic-pull-model-installation"></a>
 
-The basic pull model uses the standard Argo CD with a lightweight integration controller.
+## ManifestWork Pull Model Installation
+
+The ManifestWork Pull model uses the standard Argo CD with a lightweight integration controller.
 
 ### Install Argo CD on the Hub cluster
 
@@ -151,11 +153,15 @@ cluster1-guestbook-app   Synced        Healthy
 cluster2-guestbook-app   Synced        Healthy
 ```
 
-## Advanced Pull Model Installation (Argo CD Agent)
+<a id="advanced-pull-model-installation-argo-cd-agent"></a>
 
-The advanced pull model uses [Argo CD Agent](https://github.com/argoproj-labs/argocd-agent/) to offload compute-intensive parts of Argo CD (application controller, repository server) to managed clusters while maintaining centralized control and observability on the hub.
+## Argo CD Agent Pull Model Installation
 
-### Prerequisites for Advanced Pull Model
+The Argo CD Agent Pull model uses [Argo CD Agent](https://github.com/argoproj-labs/argocd-agent/) to offload compute-intensive parts of Argo CD (application controller, repository server) to managed clusters while maintaining centralized control and observability on the hub.
+
+<a id="prerequisites-for-advanced-pull-model"></a>
+
+### Prerequisites for Argo CD Agent Pull Model
 
 - **The Hub cluster must have a load balancer.** For KinD clusters, you can use MetalLB. See the [OCM solutions guide](https://github.com/open-cluster-management-io/ocm/tree/main/solutions/argocd-agent#additional-resources) for setup instructions.
 
