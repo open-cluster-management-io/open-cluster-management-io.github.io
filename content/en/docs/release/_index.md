@@ -1,12 +1,15 @@
 ---
 title: Releases
 weight: 6
+toc_end_level: 2
 ---
 
 Open Cluster Management has approximately a three to four month release cycle. The current release is `v1.4.0`.
 Continue reading to view upcoming releases:
 
-## `1.4.0`, 9 October 2026
+## `v1.4.0`
+
+Date: 9 October 2026
 
 The Open Cluster Management team is excited to announce the release of OCM v1.4.0! This release brings hosted addon
 auto-discovery, deeper ManifestWork observability, alignment with the SIG Multicluster PlacementDecision API, and a
@@ -149,7 +152,9 @@ Thank you to all contributors for your hard work and to the community for your c
 
 ---
 
-## `1.3.1`, 19 May 2026
+## `v1.3.1`
+
+Date: 19 May 2026
 
 OCM v1.3.1 is a patch release addressing a critical bug fix for addon v1beta1 API conversion.
 
@@ -168,7 +173,9 @@ OCM v1.3.1 is a patch release addressing a critical bug fix for addon v1beta1 AP
 
 ---
 
-## `1.3.0`, 9 May 2026
+## `v1.3.0`
+
+Date: 9 May 2026
 
 The Open Cluster Management team is excited to announce the release of OCM v1.3.0! This release brings improvements
 in ManifestWork resource ordering, placement debugging, addon webhook support, and continued API maturation with
@@ -251,7 +258,9 @@ Thank you to all contributors for your hard work and to the community for your c
 
 ---
 
-## `1.2.0`, 2 February 2026
+## `v1.2.0`
+
+Date: 2 February 2026
 
 The Open Cluster Management team is excited to announce the release of OCM v1.2.0! This release brings significant
 enhancements in authentication mechanisms, addon management, and observability capabilities, making multi-cluster
@@ -347,7 +356,9 @@ Thank you to all contributors for your hard work and to the community for your c
 
 ---
 
-## `1.1.0`, 23 October 2025
+## `v1.1.0`
+
+Date: 23 October 2025
 
 The Open Cluster Management team is excited to announce the release of OCM v1.1.0! This release focuses on
 enhancing scalability and performance through gRPC integration, improving namespace management capabilities,
@@ -424,7 +435,9 @@ Thank you to all contributors for your hard work and to the community for your c
 
 ---
 
-## `1.0.0`, 20 June 2025
+## `v1.0.0`
+
+Date: 20 June 2025
 
 🎉 **Milestone Release: Open Cluster Management v1.0.0** 🎉
 
@@ -499,7 +512,10 @@ Stay connected and happy managing clusters!
 
 ---
 
-## `0.16.0`, 16 March 2025
+## `v0.16.0`
+
+Date: 16 March 2025
+
 The Open Cluster Management team is excited to announce the release of OCM v0.16.0 with many new
 features:
 
@@ -553,7 +569,9 @@ Notable features:
 - cluster-proxy v0.7.0 [changelog](https://github.com/open-cluster-management-io/cluster-proxy/releases/tag/v0.7.0)
 
 
-## `0.15.0`, 24 Oct. 2024
+## `v0.15.0`
+
+Date: 24 October 2024
 
 The Open Cluster Management team is proud to announce the release of OCM v0.15.0!
 
@@ -601,7 +619,9 @@ The Open Cluster Management team is proud to announce the release of OCM v0.15.0
 - managed-serviceaccount v0.7.0 [changelog](https://github.com/open-cluster-management-io/managed-serviceaccount/releases/tag/v0.7.0)
 - cluster-proxy v0.6.0 [changelog](https://github.com/open-cluster-management-io/cluster-proxy/releases/tag/v0.6.0)
 
-## `0.14.0`, 21 Jun. 2024
+## `v0.14.0`
+
+Date: 21 June 2024
 
 The Open Cluster Management team is proud to announce the release of OCM v0.14.0!
 
@@ -639,7 +659,9 @@ The Open Cluster Management team is proud to announce the release of OCM v0.14.0
 - managed-serviceaccount v0.6.0 [changelog](https://github.com/open-cluster-management-io/managed-serviceaccount/releases/tag/v0.6.0)
 - cluster-proxy v0.5.0 [changelog](https://github.com/open-cluster-management-io/cluster-proxy/releases/tag/v0.5.0)
 
-## `0.13.0`, 6 Mar. 2024
+## `v0.13.0`
+
+Date: 6 March 2024
 
 The Open Cluster Management team is proud to announce the release of OCM v0.13.0! There are a bunch of new features
 added into this release.
@@ -684,7 +706,9 @@ added into this release.
 - managed-serviceaccount v0.5.0 [changelog](https://github.com/open-cluster-management-io/managed-serviceaccount/releases/tag/v0.5.0)
 - cluster-proxy v0.4.0 [changelog](https://github.com/open-cluster-management-io/cluster-proxy/releases/tag/v0.4.0)
 
-## `0.12.0`, 11 Oct. 2023
+## `v0.12.0`
+
+Date: 11 October 2023
 
 The Open Cluster Management team is proud to announce the release of OCM v0.12.0! We have made architecture refactors and added several features in
 this release:
@@ -718,7 +742,9 @@ this release:
 - multicloud-integrations v0.12.0 [changelog](https://github.com/open-cluster-management-io/multicloud-integrations/releases/tag/v0.12.0)
 - managed-serviceaccount v0.4.0 [changelog](https://github.com/open-cluster-management-io/managed-serviceaccount/releases/tag/v0.4.0)
 
-## `0.11.0`, 1, June 2023
+## `v0.11.0`
+
+Date: 1 June 2023
 
 The Open Cluster Management team is proud to announce the release of OCM v0.11.0! There are a bunch of new features added into this release
 
@@ -761,7 +787,9 @@ The Open Cluster Management team is proud to announce the release of OCM v0.11.0
 We are pleased to welcome several new contributors to the community: @aii-nozomu-oki, @serngawy, @maleck13, @fgiloux, @USER0308, @youhangwang, @TheRealJon, @skitt, @yiraeChristineKim
 @iranzo, @nirs, @akram, @pajikos, @Arhell, @levenhagen, @eemurphy, @bellpr, @o-farag. Thanks for your contributions!
 
-## `0.10.0`, 17th, Feb 2023
+## `v0.10.0`
+
+Date: 17 February 2023
 
 The Open Cluster Management team is proud to announce the release of OCM v0.10.0! We mainly focused on bug fixes, code refactoring, and code stability
 in this release. Also we worked on several important design proposals on addon lifecycle enhancement and manifestwork
@@ -787,7 +815,9 @@ orchestration which will be implemented in the next release. Here are some main 
 - multicloud-operators-subscription v0.10.0 [release note](https://github.com/open-cluster-management-io/multicloud-operators-subscription/releases/tag/v0.10.0)
 - multicloud-operators-channel v0.10.0 [release note](https://github.com/open-cluster-management-io/multicloud-operators-channel/releases/tag/v0.10.0)
 
-## `v0.9.0`, 21st, October 2022
+## `v0.9.0`
+
+Date: 21 October 2022
 
 Open Cluster Management team is proud to announce the release of OCM v0.9.0! Here are some main features included in this release:
 
@@ -820,7 +850,10 @@ Open Cluster Management team is proud to announce the release of OCM v0.9.0! Her
 
 The release annoucement is also publishded in [blog](https://www.cncf.io/blog/2022/10/31/open-cluster-management-november-2022-update/). Thanks for all your contribution!
 
-## `v0.8.0`, 8th, July 2022
+## `v0.8.0`
+
+Date: 8 July 2022
+
 Open Cluster Management team is proud to annouce the release of OCM v0.8.0! It includes several enhancement on core components and addons.
 Notable changes including:
 
@@ -866,7 +899,9 @@ See details in the release changelogs:
 
 There are 30+ contributors making contributions in this release, they are, @ChunxiAlexLuo, @dhaiducek, @elgnay, @haoqing0110, @itdove, @ilan-pinto, @ivan-cai, @jichenjc, @JustinKuli, @ldpliu, @mikeshng, @mgold1234, @morvencao, @mprahl, @nathanweatherly, @philipwu08, @panguicai008, @Promacanthus, @qiujian16, @rokej, @skeeey, @SataQiu, @vbelouso, @xauthulei, @xiangjingli, @xuezhaojun, @ycyaoxdu, @yue9944882, @zhujian7, @zhiweiyin318. Thanks for your contributions!
 
-## `v0.7.0`, on 6th, April 2022
+## `v0.7.0`
+
+Date: 6 April 2022
 
 The Open Cluster Management team is excited to announce the release of OCM v0.7.0! We mainly focused on enhancing user experience in this release by introducing a bunch of new commands in `clusteradm`. Notable changes including:
 
@@ -899,7 +934,9 @@ See details in the release changelogs::
 
 There are 30+ contributors making contributions in this release, they are, @ChunxiAlexLuo, @dhaiducek, @elgnay, @haoqing0110, @hanqiuzh, @ilan-pinto, @ivan-cai, @JiahaoWei-RH, @jichenjc, @JustinKuli, @ldpliu, @mikeshng, @mgold1234, @morvencao, @mprahl, @nathanweatherly, @philipwu08, @qiujian16, @rcarrillocruz, @rokej, @skeeey, @TheRealHaoLiu, @vbelouso, @vMaroon, @TomerFi, @xauthulei, @xiangjingli, @xuezhaojun, @ycyaoxdu, @yue9944882, @zhujian7, @zhiweiyin318. Thanks for your contributions!
 
-## `v0.6.0`, on 21st, January 2022
+## `v0.6.0`
+
+Date: 21 January 2022
 
 The Open Cluster Management team is proud to announce the release of OCM v0.6.0! We made many enhancements on core components and introduced some new addons.
 
@@ -931,7 +968,9 @@ See details in the release changelogs::
 
 There are 20+ contributors making contributions in this release, they are @champly, @ChunxiAlexLuo, @dhaiducek, @elgnay, @haoqing0110, @ilan-pinto, @mikeshng, @morvencao, @mprahl, @nathanweatherly, @qiujian16, @rokej, @skeeey, @TheRealHaoLiu, @serngawy, @suigh, @xauthulei, @xiangjingli, @xuezhaojun, @ycyaoxdu, @yue9944882, @zhujian7, @zhiweiyin318. Thanks for your contributions!
 
-## `v0.5.0`, on 8th, November 2021
+## `v0.5.0`
+
+Date: 8 November 2021
 
 Open Cluster Management team is proud to announce the release of OCM v0.5.0! We made several enhancements on APIs
 and addons which include:
@@ -955,4 +994,6 @@ To see details of the changelogs in this release:
 
 There are 20+ contributors making contributions in this release, they are @elgnay, @haoqing0110, @hchenxa, @huiwq1990, @itdove, @kim-fitness, @mikeshng, @panpan0000, @philipwu08, @porridge, @qiujian16, @rokej, @skeeey, @suigh, @vincent-pli, @wzhanw, @xauthulei, @xiangjingli, @xuezhaojun, @yue9944882, @zhujian7, @zhiweiyin318. Thanks for your contributions!
 
-## `v0.4.0` on August 2021
+## `v0.4.0`
+
+Date: August 2021

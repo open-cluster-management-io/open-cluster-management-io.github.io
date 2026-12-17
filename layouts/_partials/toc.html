@@ -1,0 +1,13 @@
+{{ if not .Params.notoc -}}
+  {{ $toc := .TableOfContents -}}
+  {{ with .Params.toc_end_level -}}
+    {{ $toc = $.Fragments.ToHTML 2 (int .) false -}}
+  {{ end -}}
+  {{ with $toc -}}
+    {{ if ne . `<nav id="TableOfContents"></nav>` -}}
+      <div class="td-toc">
+        {{ . }}
+      </div>
+    {{ end -}}
+  {{ end -}}
+{{ end -}}

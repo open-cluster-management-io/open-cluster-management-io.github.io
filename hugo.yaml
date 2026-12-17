@@ -37,11 +37,10 @@ permalinks:
 # Language configuration
 languages:
   en:
-    languageName: English
+    label: English
     title: Open Cluster Management
     params:
       description: Open Cluster Management official site
-
 
 markup:
   goldmark:
